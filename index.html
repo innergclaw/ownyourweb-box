@@ -308,10 +308,10 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:70px 0 30p
     <div class="txt rv"><p>The kit is a one-time purchase. Domain, hosting and any third-party fees are separate and paid to those providers.</p></div>
   </div>
   <div class="tiers">
-    <article class="tier rv"><div class="lab">DIY Box</div><div class="amt">$79</div><p>One kit for one site. You customise it and publish it.</p><ul><li>Showcase site files</li><li>Brand setup file</li><li>Start-to-publish guide</li><li>Launch-video recorder</li></ul><a class="btn dark mag buy" href="#pricing">Get the DIY Box</a></article>
-    <article class="tier feat rv"><div class="lab">Guided Box</div><div class="amt">$199</div><p>The same kit, plus one 45-minute launch session with us.</p><ul><li>Everything in DIY</li><li>One 45-minute launch session</li><li>No custom design or ongoing support</li></ul><a class="btn gold mag buy" href="#pricing">Get the Guided Box</a></article>
+    <article class="tier rv"><div class="lab">DIY Box</div><div class="amt">$79</div><p>One kit for one site. You customise it and publish it.</p><ul><li>Showcase site files</li><li>Brand setup file</li><li>Start-to-publish guide</li><li>Launch-video recorder</li></ul><a class="btn dark mag buy" href="https://buy.stripe.com/4gM9AVckv5q9bls9m3ao822" target="_blank" rel="noopener">Get the DIY Box</a></article>
+    <article class="tier feat rv"><div class="lab">Guided Box</div><div class="amt">$199</div><p>The same kit, plus one 45-minute launch session with us.</p><ul><li>Everything in DIY</li><li>One 45-minute launch session</li><li>No custom design or ongoing support</li></ul><a class="btn gold mag buy" href="https://buy.stripe.com/9B63cxacn8Cl75caq7ao823" target="_blank" rel="noopener">Get the Guided Box</a></article>
   </div>
-  <p class="note" id="note">Checkout links coming soon.</p>
+  <p class="note" id="note">Secure checkout by Stripe. One-time payment, no subscription.</p>
 </div></section>
 
 <section class="row" id="custom"><div class="wrap custom rv">
@@ -404,7 +404,7 @@ if(!RM){const vObs=new IntersectionObserver(es=>{if(es[0].isIntersecting){vid.pr
 
 /* sample checkout */
 /* checkout and contact links: set these when they exist */
-const LINKS={diy:'',guided:'',custom:''};
+const LINKS={diy:'https://buy.stripe.com/4gM9AVckv5q9bls9m3ao822',guided:'https://buy.stripe.com/9B63cxacn8Cl75caq7ao823',custom:''};
 document.querySelectorAll('.buy').forEach((b,i)=>{const u=i?LINKS.guided:LINKS.diy;if(u){b.href=u;b.target='_blank';b.rel='noopener'}else b.addEventListener('click',e=>{e.preventDefault();$('#note').textContent='Checkout opens at launch. This page is a preview.'})});
 {const a=$('#ask');if(LINKS.custom){a.href=LINKS.custom}else a.addEventListener('click',e=>{e.preventDefault();a.textContent='Contact link coming soon'})}
 }

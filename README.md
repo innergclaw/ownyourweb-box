@@ -7,4 +7,4 @@ Sales page for OWNYOURWEB BOX, plus the live BOX 01 / SHOWCASE demo.
 
 Plain static files: no build step. Published with GitHub Pages from the `main` branch.
 
-Checkout links are not set yet. They live in `const LINKS` near the bottom of `index.html`.
+Stripe checkout links (DIY and Guided) are in `const LINKS` near the bottom of `index.html` and on the pricing buttons. The Custom contact link is not set yet.
