@@ -21,10 +21,12 @@
 @font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Mono;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2");font-display:swap}
 :root{color-scheme:light dark;
-  --bg:light-dark(#f7f8f9,#0d0e11);--bg2:light-dark(#eef1f4,#15171b);--card:light-dark(#ffffffcc,#181a1fcc);
-  --ink:light-dark(#0c0d0f,#eef0f3);--soft:light-dark(#555b63,#a3a9b2);--line:light-dark(#dfe3e8,#2a2e35);
-  --blue:light-dark(#2b78ad,#6cb6e8);--green:light-dark(#3f7d45,#7cc184);--gold:light-dark(#b5860f,#e9b632);--goldBtn:#f0c23a;
-  --glowB:light-dark(#cfe6f6,#14324a);--glowG:light-dark(#dcefd8,#183320);--glowY:light-dark(#fbefc8,#3a2f0c)}
+  /* palette: terracota #C76A3D, chile rojo #7A3E28, olive #7D6B42, sunset #E1CBA2, chocolate #4B2E20,
+     caramel #A67C52, taupe #8B7A6B, dusty blue #6F7D8D, cream #F2E6D1, charcoal #26231F */
+  --bg:light-dark(#F2E6D1,#1C1915);--bg2:light-dark(#EADAC0,#26231F);--card:light-dark(#F8F0E2cc,#2B2621cc);
+  --ink:light-dark(#26231F,#F2E6D1);--soft:light-dark(#5E5045,#C2B29C);--line:light-dark(#D8C5A5,#3B342D);
+  --blue:light-dark(#A2502A,#E0895C);--green:light-dark(#6B5B36,#A8956A);--gold:light-dark(#83603B,#D2A577);--dusty:light-dark(#5C6979,#9AA8B8);--goldBtn:#C76A3D;
+  --glowB:light-dark(#EDC7AE,#4A2618);--glowG:light-dark(#DDD3B6,#2E2A1A);--glowY:light-dark(#E8D2A6,#3D2C1C)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
@@ -40,7 +42,7 @@ em.s{font:italic 400 1.08em/1 Serif,Georgia,serif;color:var(--blue);letter-spaci
 .btn.dark{background:var(--ink);color:var(--bg)}
 .btn.ghost{border-color:var(--line);background:color-mix(in srgb,var(--bg) 70%,transparent)}
 .btn.ghost:hover{border-color:var(--ink)}
-.btn.gold{background:var(--goldBtn);color:#1a1405}
+.btn.gold{background:var(--goldBtn);color:#1C1915}
 .btn svg{width:14px;height:14px}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 
@@ -92,19 +94,19 @@ section.row{padding:clamp(80px,10vw,140px) 0;border-bottom:1px solid var(--line)
 .stat small{display:block;margin-top:12px;font:500 10.5px/1.5 Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);max-width:20ch}
 
 /* before / after */
-.ba{position:relative;margin-top:56px;border-radius:22px;overflow:hidden;aspect-ratio:16/9;background:#101216;box-shadow:0 30px 80px -30px rgba(0,20,40,.35);--p:50%}
+.ba{position:relative;margin-top:56px;border-radius:22px;overflow:hidden;aspect-ratio:16/9;background:#1C1915;box-shadow:0 30px 80px -30px rgba(60,30,15,.35);--p:50%}
 .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.code{position:absolute;inset:0;background:#0f1115;color:#c9d1db;font:clamp(9px,1.05vw,14px)/1.65 Mono,ui-monospace,monospace;padding:clamp(18px,3vw,44px);clip-path:inset(0 calc(100% - var(--p)) 0 0);white-space:pre;overflow:hidden}
-.code .k{color:#7cc4f2}.code .s{color:#e8c56a}.code .n{color:#9fd49a}.code .c{color:#6b7480}
+.code{position:absolute;inset:0;background:#1C1915;color:#E9DCC4;font:clamp(9px,1.05vw,14px)/1.65 Mono,ui-monospace,monospace;padding:clamp(18px,3vw,44px);clip-path:inset(0 calc(100% - var(--p)) 0 0);white-space:pre;overflow:hidden}
+.code .k{color:#E0895C}.code .s{color:#E1CBA2}.code .n{color:#9AA8B8}.code .c{color:#8B7A6B}
 .ba .bar{position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:#fff;transform:translateX(-1px);pointer-events:none}
-.ba .knob{position:absolute;top:50%;left:var(--p);width:52px;height:52px;border-radius:50%;background:#fff;color:#111;transform:translate(-50%,-50%);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.3);pointer-events:none;font-size:18px}
+.ba .knob{position:absolute;top:50%;left:var(--p);width:52px;height:52px;border-radius:50%;background:#fff;color:#26231F;transform:translate(-50%,-50%);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.3);pointer-events:none;font-size:18px}
 .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .ba input:focus-visible~.knob{outline:3px solid var(--goldBtn);outline-offset:3px}
 .tag{position:absolute;bottom:18px;z-index:1;padding:8px 14px;border-radius:999px;font:500 10.5px/1 Inter;letter-spacing:.16em;text-transform:uppercase;pointer-events:none}
-.tag.l{left:18px;background:rgba(255,255,255,.12);color:#fff}.tag.r{right:18px;background:var(--blue);color:#fff}
+.tag.l{left:18px;background:rgba(255,255,255,.12);color:#fff}.tag.r{right:18px;background:#7A3E28;color:#F2E6D1}
 
 /* video */
-.vid{margin-top:56px;border-radius:22px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 30px 80px -30px rgba(0,20,40,.35)}
+.vid{margin-top:56px;border-radius:22px;overflow:hidden;background:#1C1915;aspect-ratio:16/9;box-shadow:0 30px 80px -30px rgba(60,30,15,.35)}
 .vid video{width:100%;height:100%;display:block}
 
 /* cards */
@@ -208,8 +210,8 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:70px 0 30p
   <div class="glow" style="width:24vw;height:24vw;right:18vw;top:24vh;--c:var(--glowY);opacity:.8"></div>
   <svg class="ribbon" id="ribbon" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>
-      <linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#ffffff"/><stop offset=".6" stop-color="#bfe2f7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-      <linearGradient id="rg2" x1="0" x2="1"><stop offset="0" stop-color="#d6ecf9" stop-opacity="0"/><stop offset=".5" stop-color="#8fcdf0"/><stop offset="1" stop-color="#e9f6ff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#FBF3E6" stop-opacity="0"/><stop offset=".35" stop-color="#FBF3E6"/><stop offset=".6" stop-color="#E8B48F"/><stop offset="1" stop-color="#FBF3E6" stop-opacity="0"/></linearGradient>
+      <linearGradient id="rg2" x1="0" x2="1"><stop offset="0" stop-color="#F0D8BE" stop-opacity="0"/><stop offset=".5" stop-color="#C76A3D"/><stop offset="1" stop-color="#F6E7D2" stop-opacity="0"/></linearGradient>
       <filter id="soft"><feGaussianBlur stdDeviation="5"/></filter>
     </defs>
     <g>
@@ -237,7 +239,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:70px 0 30p
 
 <div class="strip">
   <p>What owning it means</p>
-  <div class="chips"><span style="--c:var(--blue)"><i></i>Pay once</span><span style="--c:var(--gold)"><i></i>Editable files</span><span style="--c:var(--green)"><i></i>Mobile-ready</span><span style="--c:var(--blue)"><i></i>Your hosting account</span><span style="--c:var(--gold)"><i></i>Step-by-step guide</span></div>
+  <div class="chips"><span style="--c:var(--blue)"><i></i>Pay once</span><span style="--c:var(--gold)"><i></i>Editable files</span><span style="--c:var(--green)"><i></i>Mobile-ready</span><span style="--c:var(--dusty)"><i></i>Your hosting account</span><span style="--c:var(--gold)"><i></i>Step-by-step guide</span></div>
 </div>
 
 <section class="row" id="why"><div class="wrap split">
@@ -249,7 +251,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:70px 0 30p
   <div class="stat" style="--c:var(--blue)"><b><span data-to="1">0</span></b><small>Brand setup file for every word, colour and link</small></div>
   <div class="stat" style="--c:var(--gold)"><b><span data-to="6">0</span></b><small>Showcase slots for products, services or offers</small></div>
   <div class="stat" style="--c:var(--green)"><b><span data-to="1">0</span></b><small>Payment for the kit, then it's yours</small></div>
-  <div class="stat" style="--c:var(--blue)"><b><span data-to="0">0</span></b><small>Required builder subscriptions</small></div>
+  <div class="stat" style="--c:var(--dusty)"><b><span data-to="0">0</span></b><small>Required builder subscriptions</small></div>
 </div></div>
 
 <section class="row" id="showcase"><div class="wrap">
