@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#F4EEE4">
 <link rel="preload" href="fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%2393B479'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23F4EEE4'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="img/tyc-mark.png">
 <style>
 @font-face{font-family:Corm;src:url(fonts/cormorant-garamond-latin-300-normal.woff2) format('woff2');font-weight:300;font-display:swap}
 @font-face{font-family:Corm;src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
@@ -24,7 +24,7 @@
 :root{
   --paper:#F4EEE4;--paper2:#ECE3D5;--ink:#2A221D;--soft:#6B5D52;--line:#DCD0BF;
   --clay:#A9532C;--clay2:#C76A3D;--sage:#93B479;--sage2:#C9D9B8;--moss:#2F3B2C;--moss2:#3E5A39;
-  --sand:#DBCBB8;--lav:#8F81A8;--lav2:#D9D2E4;--bark:#2B2420;--cream:#F4EEE4;
+  --sand:#DBCBB8;--lav:#8F81A8;--lav2:#D9D2E4;--bark:#2B2420;--cream:#F4EEE4;--brand:#453634;
   --pad:clamp(20px,4.4vw,72px);--max:1360px;
   --ease:cubic-bezier(.2,.7,.2,1);
 }
@@ -48,7 +48,7 @@ em,.it{font-family:Corm,Georgia,serif;font-style:italic;font-weight:300}
 .btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 10px 0 26px;border-radius:999px;background:var(--clay);color:#FFF8F0;text-decoration:none;font:600 15px Man;letter-spacing:.01em;border:0;transition:background .3s}
 .btn .ar{width:34px;height:34px;border-radius:50%;background:#FFF8F01f;display:grid;place-items:center;transition:transform .4s var(--ease)}
 .btn:hover{background:#8F4423}.btn:hover .ar{transform:rotate(-45deg)}
-.btn.dark{background:var(--ink)}.btn.dark:hover{background:#000}
+.btn.dark{background:var(--brand)}.btn.dark:hover{background:var(--ink)}
 .btn.light{background:var(--cream);color:var(--ink)}.btn.light .ar{background:#2A221D14}.btn.light:hover{background:#fff}
 .link{font:600 15px Man;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px}
 .link:hover{color:var(--clay)}
@@ -59,9 +59,7 @@ em,.it{font-family:Corm,Georgia,serif;font-style:italic;font-weight:300}
 .hdr.solid{background:#F4EEE4f2;box-shadow:0 1px 0 var(--line)}
 .hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:78px;gap:20px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
-.logo svg{width:34px;height:34px;flex:none}
-.logo b{font:400 25px/1 Corm,serif;letter-spacing:-.01em}
-.logo b i{font-style:italic;font-weight:300}
+.logo img{display:block;height:30px;width:auto}
 .nav{display:flex;gap:34px}
 .nav a{text-decoration:none;font:500 14.5px Man;position:relative;padding:6px 0}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
@@ -229,6 +227,7 @@ section{position:relative}
 /* footer */
 .foot{background:var(--moss);color:var(--cream);padding:clamp(80px,10vw,140px) 0 34px;overflow:hidden;border-radius:40px 40px 0 0}
 .out{font:italic 300 clamp(84px,17vw,280px)/.82 Corm,serif;letter-spacing:-.045em;text-align:center;margin:0 0 clamp(50px,7vw,90px);transform-origin:50% 60%}
+.flogo{display:block;height:44px;width:auto;margin:0 0 36px}
 .fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px;border-top:1px solid #F4EEE433;padding-top:44px}
 .fgrid h4{font:600 11.5px Man;letter-spacing:.18em;text-transform:uppercase;margin:0 0 16px;color:var(--sage2)}
 .fgrid a,.fgrid span{display:block;text-decoration:none;font-size:15px;margin-bottom:8px;opacity:.88}
@@ -309,7 +308,7 @@ section{position:relative}
   .fgrid{grid-template-columns:1fr}
   .cnote{left:10px;right:10px;bottom:10px;text-align:center;border-radius:16px}
   .foot{padding-bottom:90px}
-  .logo b{font-size:20px;white-space:nowrap}.logo svg{width:28px;height:28px}
+  .logo img{height:24px}
   .hdr .btn{white-space:nowrap;padding:0 18px;min-height:40px;font-size:13px}.hdr .btn .ar{display:none}
   .facts b{font-size:24px;white-space:nowrap}
   .bento .t1{min-height:400px}.t1 .big{font-size:110px;top:40px}
@@ -322,8 +321,7 @@ section{position:relative}
 <header class="hdr" id="hdr">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Toronto Yoga Co., home">
-      <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#93B479"/><circle class="lg" cx="17" cy="17" r="8" fill="#F4EEE4"/></svg>
-      <b>Toronto Yoga <i>Co.</i></b>
+      <img src="img/tyc-logo.png" alt="Toronto Yoga Co." width="745" height="134">
     </a>
     <nav class="nav" aria-label="Main">
       <a href="#classes">Classes</a><a href="#reviews">Reviews</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#visit">Visit</a>
@@ -565,6 +563,7 @@ section{position:relative}
 <footer class="foot">
   <div class="wrap">
     <p class="out" id="out" aria-hidden="true">breathe out.</p>
+    <img class="flogo" src="img/tyc-logo-white.png" alt="Toronto Yoga Co." width="745" height="134" loading="lazy">
     <div class="fgrid">
       <div class="sign">
         <h4>Stay close</h4>
@@ -634,13 +633,12 @@ if(!RM){
     .fromTo(bar,{scaleX:0},{scaleX:1,duration:4,ease:'none'},0)
     .to('#orb',{scale:1,duration:4,ease:'sine.inOut'},0)
     .to('#harch',{scale:1.04,duration:4,ease:'sine.inOut'},0)
-    .to('.lg',{attr:{r:11},duration:4,ease:'sine.inOut'},0)
     .call(()=>bw.textContent='Hold',null,4)
     .call(()=>bw.textContent='Exhale',null,5)
     .to(bar,{scaleX:0,duration:6,ease:'none'},5)
     .to('#orb',{scale:.88,duration:6,ease:'sine.inOut'},5)
     .to('#harch',{scale:1,duration:6,ease:'sine.inOut'},5)
-    .to('.lg',{attr:{r:8},duration:6,ease:'sine.inOut'},5);
+    ;
   $$('.hero .float').forEach((f,i)=>gsap.to(f,{y:i%2?14:-14,x:i%2?-6:6,rotate:'+='+(i%2?6:-6),duration:5.5+i,repeat:-1,yoyo:true,ease:'sine.inOut'}));
 }else{bw.textContent='Breathe';$('#bpause').hidden=true}
 $('#bpause').onclick=e=>{if(!btl)return;const b=e.currentTarget,p=!btl.paused();btl.paused(p);b.setAttribute('aria-pressed',p);
