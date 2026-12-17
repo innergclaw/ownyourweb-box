@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Toronto Yoga Co. · Yoga &amp; Pilates on the Danforth (concept)</title>
-<meta name="description" content="Concept redesign for Toronto Yoga Co., a yoga and Pilates studio on the Danforth since 2018.">
+<meta name="claude:search" content="A concept redesign of a yoga and Pilates studio website, laid out in eight sections from hero to final call to action. Visitors read the studio's story, browse classes, see pricing and book a first class. Warm paper tones, serif headlines and a scroll-led breathing moment. A landing page or studio homepage mock-up."><meta name="description" content="Concept redesign for Toronto Yoga Co., a yoga and Pilates studio on the Danforth since 2018.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#F4EEE4">
 <link rel="preload" href="fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -243,6 +243,34 @@ section{position:relative}
 .cnote{position:fixed;right:14px;bottom:14px;z-index:90;background:var(--ink);color:var(--cream);font:600 11.5px/1.35 Man;letter-spacing:.02em;padding:9px 16px;border-radius:999px;box-shadow:0 6px 20px #0003;max-width:calc(100% - 28px)}
 .cnote a{color:inherit}
 
+/* 2 · the problem */
+.prob{padding:clamp(80px,10vw,150px) 0 clamp(90px,11vw,160px)}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,40px);margin-top:clamp(40px,6vw,70px)}
+.pain{border-top:1px solid var(--line);padding-top:24px}
+.pain h3{font:400 clamp(26px,2.3vw,34px)/1.1 Corm,serif;margin:0 0 10px;letter-spacing:-.01em}
+.pain p{margin:0;color:var(--soft);font-size:15.5px}
+.turn{font:italic 300 clamp(30px,3.4vw,52px)/1.1 Corm,serif;letter-spacing:-.02em;margin:clamp(50px,7vw,90px) 0 0;color:var(--moss2)}
+
+/* 5 · social proof */
+.proof{background:var(--paper2);border-radius:40px;margin:0 clamp(10px,2vw,28px);padding:clamp(70px,9vw,130px) 0}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rev{border-radius:28px;background:#FBF7F1;border:1px solid var(--line);padding:32px;display:flex;flex-direction:column;gap:22px;min-height:260px}
+.rev .qm{font:300 80px/.6 Corm,serif;color:var(--clay);height:34px}
+.rev p{margin:0;font:400 clamp(21px,1.7vw,25px)/1.3 Corm,serif;color:var(--soft)}
+.rev span{margin-top:auto;font:600 12px Man;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+
+/* 6 · how it works + faq */
+.first .faq{margin-top:clamp(50px,7vw,90px);max-width:820px}
+.first .faq details{border-color:#2A221D22}
+
+/* 8 · final call to action */
+.cta{padding:clamp(80px,10vw,150px) 0}
+.ctab{background:var(--sage2);border-radius:40px;padding:clamp(44px,7vw,100px);display:grid;grid-template-columns:1.3fr .7fr;gap:clamp(30px,5vw,80px);align-items:end}
+.ctab .h2 em{color:var(--moss2)}
+.ctab .lede{color:var(--ink);opacity:.75;margin:26px 0 34px}
+.ctab .addr{font-size:clamp(28px,2.6vw,40px);margin:16px 0 12px}
+.ctab .vlinks{margin-top:18px}
+
 /* responsive */
 @media (max-width:1080px){
   .row a{grid-template-columns:54px minmax(0,1fr) 130px 52px}
@@ -261,6 +289,7 @@ section{position:relative}
   .t1 .big{font-size:120px}
   .steps{grid-template-columns:1fr}
   .ttg,.visit{grid-template-columns:1fr}
+  .pgrid,.quotes,.ctab{grid-template-columns:1fr}
   .ttart{max-width:420px;margin:0 auto}
   .fgrid{grid-template-columns:1fr 1fr}
   .sign{grid-column:1/-1}
@@ -297,14 +326,14 @@ section{position:relative}
       <b>Toronto Yoga <i>Co.</i></b>
     </a>
     <nav class="nav" aria-label="Main">
-      <a href="#classes">Classes</a><a href="#studio">Studio</a><a href="#pricing">Pricing</a><a href="#training">Training</a><a href="#visit">Visit</a>
+      <a href="#classes">Classes</a><a href="#reviews">Reviews</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#visit">Visit</a>
     </nav>
     <a class="btn dark" href="https://www.torontoyogaco.ca/class-schedule" target="_blank" rel="noopener">Book a class <span class="ar" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
   </div>
 </header>
 
 <main id="main">
-<!-- HERO -->
+<!-- 1 · CLARITY (HERO) -->
 <section class="hero" id="top">
   <div class="wrap">
     <div>
@@ -338,7 +367,36 @@ section{position:relative}
   </div>
 </section>
 
-<!-- CLASSES -->
+<!-- 2 · THE PROBLEM -->
+<section class="prob" id="problem" aria-labelledby="ph">
+  <div class="wrap">
+    <p class="eyebrow r">Sound familiar?</p>
+    <h2 class="h2 r" id="ph">The city never <em>slows down.</em></h2>
+    <div class="pgrid">
+      <div class="pain r"><h3>Always on</h3><p>Back-to-back meetings, the commute, a phone that never stops. Your shoulders carry all of it.</p></div>
+      <div class="pain r"><h3>No real reset</h3><p>Most workouts feel like one more thing to rush through, not a break from the rush.</p></div>
+      <div class="pain r"><h3>Hard to start</h3><p>A new studio can feel intimidating when you're not sure where to begin.</p></div>
+    </div>
+    <p class="turn r">You deserve an hour that's just yours.</p>
+  </div>
+</section>
+
+<!-- 3 · THE SOLUTION (studio mission, their own words) -->
+<section class="breathe" id="breathe" aria-label="About the studio">
+  <div class="stick">
+    <div class="ring2" id="ring2"></div>
+    <div class="ring" id="ring"></div>
+    <div class="bw in" id="bwIn" aria-hidden="true">Inhale<small>Scroll slowly</small></div>
+    <div class="bw ex" id="bwEx" aria-hidden="true">Exhale<small>And let it go</small></div>
+    <blockquote class="quote" id="quote">
+      <p id="qtext">We believe you deserve a welcoming and supportive space to move, breathe, and reconnect, with yourself and your community.</p>
+      <cite>Toronto Yoga Co. · Since 2018</cite>
+    </blockquote>
+    <span class="bhint" id="bhint" aria-hidden="true">Breathe with the page</span>
+  </div>
+</section>
+
+<!-- 4 · KEY FEATURES: classes -->
 <section class="sec" id="classes">
   <div class="wrap">
     <div class="head">
@@ -356,22 +414,7 @@ section{position:relative}
   <div class="peek" id="peek" aria-hidden="true"><img alt="" id="peekImg"></div>
 </section>
 
-<!-- BREATH INTERLUDE -->
-<section class="breathe" id="breathe" aria-label="About the studio">
-  <div class="stick">
-    <div class="ring2" id="ring2"></div>
-    <div class="ring" id="ring"></div>
-    <div class="bw in" id="bwIn" aria-hidden="true">Inhale<small>Scroll slowly</small></div>
-    <div class="bw ex" id="bwEx" aria-hidden="true">Exhale<small>And let it go</small></div>
-    <blockquote class="quote" id="quote">
-      <p id="qtext">We believe you deserve a welcoming and supportive space to move, breathe, and reconnect, with yourself and your community.</p>
-      <cite>Toronto Yoga Co. · Since 2018</cite>
-    </blockquote>
-    <span class="bhint" id="bhint" aria-hidden="true">Breathe with the page</span>
-  </div>
-</section>
-
-<!-- STUDIO -->
+<!-- 4 · KEY FEATURES: the studio -->
 <section class="sec" id="studio">
   <div class="wrap">
     <div class="head">
@@ -389,8 +432,23 @@ section{position:relative}
   </div>
 </section>
 
-<!-- FIRST CLASS -->
-<section class="first" aria-labelledby="fh">
+<!-- 5 · SOCIAL PROOF -->
+<section class="proof" id="reviews" aria-labelledby="rh">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="eyebrow r">Reviews</p><h2 class="h2 r" id="rh">What students <em>say.</em></h2></div>
+      <p class="r">Student reviews are coming soon.</p>
+    </div>
+    <div class="quotes">
+      <figure class="rev r" style="margin:0"><div class="qm" aria-hidden="true">&ldquo;</div><p>Student review coming soon.</p><span>Toronto Yoga Co. student</span></figure>
+      <figure class="rev r" style="margin:0"><div class="qm" aria-hidden="true">&ldquo;</div><p>Student review coming soon.</p><span>Toronto Yoga Co. student</span></figure>
+      <figure class="rev r" style="margin:0"><div class="qm" aria-hidden="true">&ldquo;</div><p>Student review coming soon.</p><span>Toronto Yoga Co. student</span></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · HOW IT WORKS -->
+<section class="first" id="how" aria-labelledby="fh">
   <div class="wrap">
     <p class="eyebrow r">New here?</p>
     <h2 class="h2 r" id="fh">Your first class, <em>in three breaths.</em></h2>
@@ -400,10 +458,17 @@ section{position:relative}
       <div class="step r"><div class="num">iii.</div><h3>Wear what moves</h3><p>Anything comfortable. Layer up for Restorative. Grip socks are required for Reformer.</p></div>
     </div>
     <p class="small r">Need to cancel? Do it at least 12 hours before class to avoid a $15 late-cancel fee. No-shows are $29. Fees plus HST.</p>
+    <div class="faq r">
+      <details open><summary>What should I wear?<i aria-hidden="true"></i></summary><div class="a"><p>Anything comfortable that lets you move freely. Layer up for Restorative. Grip socks are required for Reformer, and you can buy or rent them at the studio.</p></div></details>
+      <details><summary>Do I need my own mat?<i aria-hidden="true"></i></summary><div class="a"><p>You're welcome to bring one, or rent one for $3. Blocks, straps and bolsters are provided in every room.</p></div></details>
+      <details><summary>What if I need to cancel?<i aria-hidden="true"></i></summary><div class="a"><p>Cancel at least 12 hours before class to avoid a $15 + HST late-cancel fee. No-shows are $29 + HST, and package credits are forfeited.</p></div></details>
+      <details><summary>How do waitlists work?<i aria-hidden="true"></i></summary><div class="a"><p>Waitlists are active, and you may be enrolled automatically up to one hour before class, so check your email. Leaving a waitlist is always free.</p></div></details>
+      <details><summary>Can I practice from home?<i aria-hidden="true"></i></summary><div class="a"><p>Yes. TYC TV has on-demand classes and recorded Zoom sessions, so you can move with us anytime.</p></div></details>
+    </div>
   </div>
 </section>
 
-<!-- PRICING -->
+<!-- 7 · PRICING OR OFFER -->
 <section class="sec" id="pricing">
   <div class="wrap">
     <div class="head">
@@ -440,7 +505,7 @@ section{position:relative}
   </div>
 </section>
 
-<!-- TRAININGS -->
+<!-- 7 · OFFER: teacher trainings -->
 <section class="sec tt" id="training">
   <div class="wrap">
     <div class="head">
@@ -470,25 +535,28 @@ section{position:relative}
   </div>
 </section>
 
-<!-- VISIT -->
-<section class="sec" id="visit">
-  <div class="wrap visit">
-    <div>
-      <p class="eyebrow r">Visit</p>
-      <h2 class="h2 r">Find us on <em>the Danforth.</em></h2>
-      <address class="addr r">1768 Danforth Ave<br>Toronto, ON M4C 1H8</address>
-      <p class="r" style="color:var(--soft);margin:0">Street parking right outside the studio.</p>
-      <div class="vlinks r">
-        <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=1768+Danforth+Ave+Toronto+ON" target="_blank" rel="noopener">Get directions</a>
-        <a class="link" href="mailto:info@torontoyogaco.ca">info@torontoyogaco.ca</a>
+<!-- 8 · FINAL CALL TO ACTION -->
+<section class="cta" id="visit" aria-labelledby="ch">
+  <div class="wrap">
+    <div class="ctab">
+      <div>
+        <p class="eyebrow r">Ready when you are</p>
+        <h2 class="h2 r" id="ch">Your first class is <em>one breath away.</em></h2>
+        <p class="lede r">Book online or in the TYC app, up to 30 days out. Drop in for $29 + HST, or start with a class pack.</p>
+        <div class="acts r">
+          <a class="btn" href="https://www.torontoyogaco.ca/class-schedule" target="_blank" rel="noopener">Book your first class <span class="ar" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
+          <a class="link" href="#pricing">See pricing</a>
+        </div>
       </div>
-    </div>
-    <div class="faq r">
-      <details open><summary>What should I wear?<i aria-hidden="true"></i></summary><div class="a"><p>Anything comfortable that lets you move freely. Layer up for Restorative. Grip socks are required for Reformer, and you can buy or rent them at the studio.</p></div></details>
-      <details><summary>Do I need my own mat?<i aria-hidden="true"></i></summary><div class="a"><p>You're welcome to bring one, or rent one for $3. Blocks, straps and bolsters are provided in every room.</p></div></details>
-      <details><summary>What if I need to cancel?<i aria-hidden="true"></i></summary><div class="a"><p>Cancel at least 12 hours before class to avoid a $15 + HST late-cancel fee. No-shows are $29 + HST, and package credits are forfeited.</p></div></details>
-      <details><summary>How do waitlists work?<i aria-hidden="true"></i></summary><div class="a"><p>Waitlists are active, and you may be enrolled automatically up to one hour before class, so check your email. Leaving a waitlist is always free.</p></div></details>
-      <details><summary>Can I practice from home?<i aria-hidden="true"></i></summary><div class="a"><p>Yes. TYC TV has on-demand classes and recorded Zoom sessions, so you can move with us anytime.</p></div></details>
+      <div class="r">
+        <p class="eyebrow">Find us on the Danforth</p>
+        <address class="addr">1768 Danforth Ave<br>Toronto, ON M4C 1H8</address>
+        <p style="color:var(--soft);margin:0">Street parking right outside the studio.</p>
+        <div class="vlinks">
+          <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=1768+Danforth+Ave+Toronto+ON" target="_blank" rel="noopener">Get directions</a>
+          <a class="link" href="mailto:info@torontoyogaco.ca">info@torontoyogaco.ca</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
