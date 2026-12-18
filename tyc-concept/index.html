@@ -78,6 +78,7 @@ em,.it{font-family:Corm,Georgia,serif;font-style:italic;font-weight:300}
 .stage{position:relative;display:grid;place-items:center;aspect-ratio:.86;max-height:min(76svh,720px);width:100%;justify-self:center}
 .orb{position:absolute;width:96%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 45%,#E9DDCB 0,#DBCBB8 55%,#D4C1AA 100%);top:50%;left:50%;translate:-50% -54%;scale:.88}
 .orb::after{content:"";position:absolute;inset:-7%;border-radius:50%;border:1px solid #93B47988}
+.hphoto{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:80% 50%;box-shadow:inset 0 0 0 1px #2A221D14}
 .arch{position:relative;width:62%;aspect-ratio:.7;border-radius:999px 999px 18px 18px;background:linear-gradient(180deg,#B9CFA4,#93B479);overflow:hidden;box-shadow:0 40px 80px -40px #3E5A3966}
 .arch img{position:absolute;left:50%;bottom:6%;width:80%;translate:-50% 0;filter:drop-shadow(0 24px 24px #2F3B2C55)}
 .float{position:absolute;pointer-events:none;filter:drop-shadow(0 10px 14px #2A221D30)}
@@ -344,11 +345,9 @@ section{position:relative}
       </div>
     </div>
     <div class="stage" aria-label="Breathing guide">
-      <div class="orb" id="orb"></div>
-      <div class="arch" id="harch"><img src="img/blankets.webp" alt="Folded yoga blankets topped with a cork block" width="787" height="1100" fetchpriority="high"></div>
+      <div class="orb" id="orb"><img class="hphoto" id="hphoto" src="img/deck-stretch.webp" alt="A seated side stretch on a wooden deck beneath the Toronto Yoga Co. lotus sign" width="1400" height="1004" fetchpriority="high"></div>
       <img class="float f1" src="img/eucalyptus.webp" alt="" width="241" height="260">
       <img class="float f2" src="img/olive.webp" alt="" width="237" height="260">
-      <img class="float f3" src="img/block.webp" alt="" width="700" height="517" style="width:20%">
       <div class="guide" role="group" aria-label="Breathing guide">
         <span class="w" id="bword" aria-live="off">Inhale</span>
         <span class="bar"><i id="bbar"></i></span>
@@ -632,12 +631,10 @@ if(!RM){
     .call(()=>bw.textContent='Inhale')
     .fromTo(bar,{scaleX:0},{scaleX:1,duration:4,ease:'none'},0)
     .to('#orb',{scale:1,duration:4,ease:'sine.inOut'},0)
-    .to('#harch',{scale:1.04,duration:4,ease:'sine.inOut'},0)
     .call(()=>bw.textContent='Hold',null,4)
     .call(()=>bw.textContent='Exhale',null,5)
     .to(bar,{scaleX:0,duration:6,ease:'none'},5)
     .to('#orb',{scale:.88,duration:6,ease:'sine.inOut'},5)
-    .to('#harch',{scale:1,duration:6,ease:'sine.inOut'},5)
     ;
   $$('.hero .float').forEach((f,i)=>gsap.to(f,{y:i%2?14:-14,x:i%2?-6:6,rotate:'+='+(i%2?6:-6),duration:5.5+i,repeat:-1,yoyo:true,ease:'sine.inOut'}));
 }else{bw.textContent='Breathe';$('#bpause').hidden=true}
@@ -666,8 +663,8 @@ if(!RM){
   /* hero intro */
   gsap.from('.hero h1 .ln>span',{yPercent:110,duration:1.3,ease:'expo.out',stagger:.12,delay:.1});
   gsap.from('.hi',{y:24,opacity:0,duration:1,ease:'power3.out',stagger:.1,delay:.35});
-  gsap.fromTo('#harch',{clipPath:'inset(100% 0% 0% 0% round 999px 999px 18px 18px)'},{clipPath:'inset(0% 0% 0% 0% round 999px 999px 18px 18px)',duration:1.5,ease:'expo.inOut',clearProps:'clipPath'});
-  gsap.from('#harch img',{yPercent:30,duration:1.6,ease:'expo.out',delay:.3});
+  gsap.fromTo('#hphoto',{clipPath:'circle(0% at 50% 50%)'},{clipPath:'circle(50% at 50% 50%)',duration:1.5,ease:'expo.inOut',clearProps:'clipPath'});
+  gsap.from('#hphoto',{scale:1.15,duration:1.8,ease:'expo.out'});
   gsap.from('.guide',{y:20,opacity:0,duration:.9,delay:1,ease:'power3.out'});
   /* reveals */
   $$('.r').forEach(el=>gsap.from(el,{y:40,opacity:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
